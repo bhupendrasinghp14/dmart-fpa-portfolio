@@ -1,0 +1,10 @@
+{
+  "name": "ai-fpa-quarterly",
+  "version": "1.1.0",
+  "description": "An AI FP&A team for one company (built for Indian listed companies; any company works through setup), run daily, monthly, quarterly or yearly. Before each run it asks which cadence and period to cover. It checks every figure, analyses variances against budget and forecast, reforecasts with scenarios behind an audit trail, and emails a CFO-style report to one configured address.",
+  "author": {
+    "name": "Bhupendra Singh"
+  },
+  "license": "MIT",
+  "keywords": ["fpa", "variance analysis", "rolling forecast", "latest estimate", "budget", "cfo pack", "news watch", "india", "daily", "monthly", "quarterly", "yearly"]
+}
