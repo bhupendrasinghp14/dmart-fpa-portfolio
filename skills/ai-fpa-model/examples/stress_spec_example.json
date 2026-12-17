@@ -1,0 +1,289 @@
+{
+ "model": "Example_Model.xlsx",
+ "outputs": {
+  "rev_q1": "Model!Q15",
+  "pat_q1": "Model!Q26",
+  "pat_q8": "Model!X26",
+  "cash_q1": "Model!Q76",
+  "borrow_q1": "Model!Q75",
+  "borrow_q8": "Model!X75",
+  "bal_diff": "Model!E114",
+  "cash_diff": "Model!E115"
+ },
+ "checks": {
+  "labels": "Cover!H6:H11",
+  "values": "Cover!I6:I11"
+ },
+ "all_checks": "Cover!I20",
+ "tests": [
+  {
+   "name": "scen_upside",
+   "expect": "Upside growth: revenue and PAT up; still balances",
+   "edits": [
+    [
+     "Drivers",
+     "E15",
+     "Upside Case"
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "rev_q1",
+     "vs_base": "up"
+    },
+    {
+     "out": "pat_q8",
+     "vs_base": "up"
+    }
+   ]
+  },
+  {
+   "name": "scen_downside",
+   "expect": "Downside growth: PAT down; still balances",
+   "edits": [
+    [
+     "Drivers",
+     "E15",
+     "Downside Case"
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "pat_q8",
+     "vs_base": "down"
+    }
+   ]
+  },
+  {
+   "name": "asof_period_8",
+   "expect": "Replay with only 8 actual quarters: forecasts start earlier; still balances",
+   "edits": [
+    [
+     "Drivers",
+     "E16",
+     8
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "pat_q1",
+     "vs_base": "changed"
+    }
+   ]
+  },
+  {
+   "name": "mincash_3000",
+   "expect": "Fictional minimum cash ₹3,000 cr: cash = 3,000 and borrowings rise",
+   "edits": [
+    [
+     "Drivers",
+     "E33",
+     3000
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_q1",
+     "equals": 3000,
+     "tol": 0.5
+    },
+    {
+     "out": "borrow_q1",
+     "vs_base": "up"
+    }
+   ]
+  },
+  {
+   "name": "capex_2000",
+   "expect": "Fictional capex ₹2,000 cr a quarter: borrowings rise",
+   "edits": [
+    [
+     "Drivers",
+     "E29",
+     2000
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "borrow_q8",
+     "vs_base": "up"
+    }
+   ]
+  },
+  {
+   "name": "tax_zero",
+   "expect": "Tax rate 0%: PAT up",
+   "edits": [
+    [
+     "Drivers",
+     "E32",
+     0
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "pat_q1",
+     "vs_base": "up"
+    }
+   ]
+  },
+  {
+   "name": "gross_margin_minus_10pts",
+   "expect": "Gross margin 5.3%: losses, still balances, no errors",
+   "edits": [
+    [
+     "Drivers",
+     "E22",
+     0.053
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "pat_q8",
+     "max": 0
+    }
+   ]
+  },
+  {
+   "name": "tamper_revenue",
+   "expect": "Wrong filed revenue: PAT reproduction check says No",
+   "edits": [
+    [
+     "Inputs",
+     "P15",
+     1
+    ]
+   ],
+   "assert": [
+    {
+     "check": "Model Reproduces Filed PAT?",
+     "equals": "No"
+    },
+    {
+     "all_checks": "No"
+    }
+   ]
+  },
+  {
+   "name": "tamper_cash",
+   "expect": "Wrong filed cash: balance and schedule checks say No",
+   "edits": [
+    [
+     "Inputs",
+     "P27",
+     99999
+    ]
+   ],
+   "assert": [
+    {
+     "check": "Filed Balance Sheets Balance?",
+     "equals": "No"
+    },
+    {
+     "check": "Schedules Reproduce Filed Balances?",
+     "equals": "No"
+    },
+    {
+     "all_checks": "No"
+    }
+   ]
+  },
+  {
+   "name": "asof_out_of_range",
+   "expect": "Last actual beyond reported data: its check says No",
+   "edits": [
+    [
+     "Drivers",
+     "E16",
+     13
+    ]
+   ],
+   "assert": [
+    {
+     "check": "Last Actual Within Reported Data?",
+     "equals": "No"
+    },
+    {
+     "all_checks": "No"
+    }
+   ]
+  }
+ ]
+}

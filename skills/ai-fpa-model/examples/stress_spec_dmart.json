@@ -1,0 +1,632 @@
+{
+ "model": "DMart_FPA_Model.xlsx",
+ "outputs": {
+  "rev_q3": "Model!X29",
+  "rev_q4": "Model!Y29",
+  "pat_q3": "Model!X76",
+  "pat_q4": "Model!Y76",
+  "cash_q3": "Model!X160",
+  "borrow_q3": "Model!X161",
+  "borrow_q4": "Model!Y161",
+  "inv_q3": "Model!X110",
+  "bal_diff": "Model!E232",
+  "cash_diff": "Model!E233"
+ },
+ "checks": {
+  "labels": "Cover!H10:H23",
+  "values": "Cover!I10:I23"
+ },
+ "all_checks": "Cover!I25",
+ "tests": [
+  {
+   "name": "scen_upside",
+   "expect": "Upside scenario: PAT up; balances; all checks pass",
+   "edits": [
+    [
+     "Drivers",
+     "E8",
+     "Upside Case"
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "pat_q3",
+     "vs_base": "up"
+    }
+   ]
+  },
+  {
+   "name": "scen_downside",
+   "expect": "Downside scenario: PAT down; balances",
+   "edits": [
+    [
+     "Drivers",
+     "E8",
+     "Downside Case"
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "pat_q3",
+     "vs_base": "down"
+    }
+   ]
+  },
+  {
+   "name": "cost_v2",
+   "expect": "Alternative cost method: runs clean, PAT changes",
+   "edits": [
+    [
+     "Drivers",
+     "E10",
+     "Seasonal + Drift (Rules v2)"
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "pat_q3",
+     "vs_base": "changed"
+    }
+   ]
+  },
+  {
+   "name": "below_challenger",
+   "expect": "Balance-sheet-driven D&A, interest, other income: clean; Q4 PAT lower",
+   "edits": [
+    [
+     "Drivers",
+     "E12",
+     "Balance Sheet Schedules (Challenger)"
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "pat_q4",
+     "vs_base": "down"
+    }
+   ]
+  },
+  {
+   "name": "combo_all_switches",
+   "expect": "Downside + v2 + challenger together: clean",
+   "edits": [
+    [
+     "Drivers",
+     "E8",
+     "Downside Case"
+    ],
+    [
+     "Drivers",
+     "E10",
+     "Seasonal + Drift (Rules v2)"
+    ],
+    [
+     "Drivers",
+     "E12",
+     "Balance Sheet Schedules (Challenger)"
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "pat_q3",
+     "vs_base": "down"
+    }
+   ]
+  },
+  {
+   "name": "asof_Q4FY24",
+   "expect": "Replay as of Q4 FY24: balances in every quarter",
+   "edits": [
+    [
+     "Drivers",
+     "E9",
+     "Q4 FY24"
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    }
+   ]
+  },
+  {
+   "name": "asof_Q2FY25",
+   "expect": "Replay as of Q2 FY25: balances in every quarter",
+   "edits": [
+    [
+     "Drivers",
+     "E9",
+     "Q2 FY25"
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    }
+   ]
+  },
+  {
+   "name": "asof_Q4FY25",
+   "expect": "Replay as of Q4 FY25: balances in every quarter",
+   "edits": [
+    [
+     "Drivers",
+     "E9",
+     "Q4 FY25"
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    }
+   ]
+  },
+  {
+   "name": "asof_Q1FY26",
+   "expect": "Replay as of Q1 FY26: balances in every quarter",
+   "edits": [
+    [
+     "Drivers",
+     "E9",
+     "Q1 FY26"
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    }
+   ]
+  },
+  {
+   "name": "asof_Q3FY26",
+   "expect": "Replay as of Q3 FY26: balances in every quarter",
+   "edits": [
+    [
+     "Drivers",
+     "E9",
+     "Q3 FY26"
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    }
+   ]
+  },
+  {
+   "name": "asof_Q1FY27",
+   "expect": "Replay as of Q1 FY27: balances in every quarter",
+   "edits": [
+    [
+     "Drivers",
+     "E9",
+     "Q1 FY27"
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    }
+   ]
+  },
+  {
+   "name": "override_stores_40_80",
+   "expect": "Fictional 40 and 80 store openings: revenue and borrowings up",
+   "edits": [
+    [
+     "Drivers",
+     "E11",
+     "Manual Override"
+    ],
+    [
+     "Drivers",
+     "X54",
+     40
+    ],
+    [
+     "Drivers",
+     "Y54",
+     80
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "rev_q3",
+     "vs_base": "up"
+    },
+    {
+     "out": "borrow_q4",
+     "vs_base": "up"
+    }
+   ]
+  },
+  {
+   "name": "mincash_1000",
+   "expect": "Minimum cash ₹1,000 cr: forecast cash = 1,000; borrowings up",
+   "edits": [
+    [
+     "Drivers",
+     "E61",
+     1000
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_q3",
+     "equals": 1000,
+     "tol": 0.5
+    },
+    {
+     "out": "borrow_q3",
+     "vs_base": "up"
+    }
+   ]
+  },
+  {
+   "name": "mincash_0",
+   "expect": "Minimum cash zero: borrowings down, cash not negative",
+   "edits": [
+    [
+     "Drivers",
+     "E61",
+     0
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "borrow_q3",
+     "vs_base": "down"
+    },
+    {
+     "out": "cash_q3",
+     "min": 0
+    }
+   ]
+  },
+  {
+   "name": "days_80",
+   "expect": "Days in a quarter 80: forecasts unchanged (days and balances scale together)",
+   "edits": [
+    [
+     "Drivers",
+     "E60",
+     80
+    ]
+   ],
+   "assert": [
+    {
+     "all_checks": "Yes"
+    },
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "pat_q3",
+     "vs_base": "same"
+    },
+    {
+     "out": "inv_q3",
+     "vs_base": "same",
+     "tol": 0.5
+    }
+   ]
+  },
+  {
+   "name": "gm_plus_200bps",
+   "expect": "Gross margin +200 bps: PAT up, borrowings down; Base-matches-engine check says No (Base was edited)",
+   "edits": [
+    [
+     "Drivers",
+     "X35",
+     0.02
+    ],
+    [
+     "Drivers",
+     "Y35",
+     0.02
+    ]
+   ],
+   "assert": [
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "pat_q3",
+     "vs_base": "up"
+    },
+    {
+     "out": "borrow_q4",
+     "vs_base": "down"
+    },
+    {
+     "check": "Base Forecast Matches Engine?",
+     "equals": "No"
+    }
+   ]
+  },
+  {
+   "name": "sales_minus_60pct",
+   "expect": "Sales per sq ft −60%: revenue collapses, no errors, still balances",
+   "edits": [
+    [
+     "Drivers",
+     "X28",
+     -0.6
+    ],
+    [
+     "Drivers",
+     "Y28",
+     -0.6
+    ]
+   ],
+   "assert": [
+    {
+     "out": "bal_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "cash_diff",
+     "abs_max": 0.05
+    },
+    {
+     "out": "rev_q3",
+     "vs_base": "down"
+    },
+    {
+     "check": "Base Forecast Matches Engine?",
+     "equals": "No"
+    }
+   ]
+  },
+  {
+   "name": "tamper_revenue",
+   "expect": "Wrong filed revenue: tie and reproduction checks say No",
+   "edits": [
+    [
+     "Inputs",
+     "W15",
+     15000
+    ]
+   ],
+   "assert": [
+    {
+     "check": "Filed Quarters Tie To Their Totals?",
+     "equals": "No"
+    },
+    {
+     "check": "Model Reproduces Filed PBT And PAT?",
+     "equals": "No"
+    },
+    {
+     "all_checks": "No"
+    }
+   ]
+  },
+  {
+   "name": "tamper_inventory",
+   "expect": "Wrong filed inventory: balance-sheet tie and inventory checks say No",
+   "edits": [
+    [
+     "Inputs",
+     "W72",
+     8000
+    ]
+   ],
+   "assert": [
+    {
+     "check": "Filed Balance Sheets And Cash Flows Tie?",
+     "equals": "No"
+    },
+    {
+     "check": "Inventory Movement Matches The P&L?",
+     "equals": "No"
+    },
+    {
+     "all_checks": "No"
+    }
+   ]
+  },
+  {
+   "name": "tamper_cash",
+   "expect": "Wrong filed cash: balance-sheet/cash-flow tie says No",
+   "edits": [
+    [
+     "Inputs",
+     "W99",
+     999
+    ]
+   ],
+   "assert": [
+    {
+     "check": "Filed Balance Sheets And Cash Flows Tie?",
+     "equals": "No"
+    },
+    {
+     "all_checks": "No"
+    }
+   ]
+  },
+  {
+   "name": "tamper_budget",
+   "expect": "Edited locked budget: lock check says No",
+   "edits": [
+    [
+     "Budget",
+     "E14",
+     1
+    ]
+   ],
+   "assert": [
+    {
+     "check": "Budget Unchanged Since Lock?",
+     "equals": "No"
+    },
+    {
+     "all_checks": "No"
+    }
+   ]
+  },
+  {
+   "name": "asof_out_of_range",
+   "expect": "As-of beyond reported data: its check says No",
+   "edits": [
+    [
+     "Drivers",
+     "E9",
+     "Q3 FY27"
+    ]
+   ],
+   "assert": [
+    {
+     "check": "As-Of Quarter Within Reported Data?",
+     "equals": "No"
+    },
+    {
+     "all_checks": "No"
+    }
+   ]
+  }
+ ]
+}
